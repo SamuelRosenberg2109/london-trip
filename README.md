@@ -4,4 +4,4 @@
 
 לצפייה: https://samuelrosenberg2109.github.io/london-trip/
 
-התמונות מ-Wikimedia Commons ברישיונות Creative Commons (פירוט בתחתית הדף).
+קרדיט לתמונות: CREDITS.md

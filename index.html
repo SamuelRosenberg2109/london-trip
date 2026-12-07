@@ -417,8 +417,6 @@ dialog .in p{margin:0}
 .pack{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
 .pack label{display:flex;gap:12px;align-items:center;min-height:50px;border-radius:14px;padding:0 16px;cursor:pointer;font-weight:500}
 .pack input{width:20px;height:20px;accent-color:var(--red)}
-.credit{padding:20px 0 140px;font-size:12px;color:var(--mute)}
-.credit summary{cursor:pointer}
 </style>
 <section class="band" id="tips"><div class="wrap">
   <span class="sign">Good to know</span><h2 style="margin-bottom:18px">מה חשוב לדעת</h2>
@@ -441,11 +439,10 @@ dialog .in p{margin:0}
   </div>
 </div></section>
 
-<section class="band" id="pack" style="padding-top:0"><div class="wrap">
+<section class="band" id="pack" style="padding-top:0;padding-bottom:140px"><div class="wrap">
   <span class="sign">Packing</span><h2>מה לארוז</h2>
   <p class="note">בינואר יש בדרך כלל 2–8 מעלות, עם רוח ולפעמים גשם. הסימונים נשמרים בטלפון.</p>
   <ul class="pack" id="packlist"></ul>
-  <details class="credit"><summary>קרדיט לתמונות</summary><p id="credits"></p></details>
 </div></section>
 
 <style>
@@ -662,7 +659,6 @@ let pk={};try{pk=JSON.parse(localStorage.getItem('ldnp')||'{}')}catch(e){}
 const pl=document.getElementById('packlist');
 pl.innerHTML=pack.map((p,i)=>`<li><label class="glass"><input type="checkbox" data-i="${i}" ${pk[i]?'checked':''}>${p}</label></li>`).join('');
 pl.addEventListener('change',e=>{pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('ldnp',JSON.stringify(pk))}catch(err){}});
-document.getElementById('credits').textContent='התמונות מ-Wikimedia Commons, ברישיונות Creative Commons (CC BY / CC BY-SA / CC0), באדיבות: Bartholomeus Thoth, No Swan So Fine, Eluveitie, CrisNYCa, Ewan Munro, Gbear605, Ged Carroll, Bex Walton, Philafrenzy, DimiTalen, Donnchadh H, Chris Whippet, DiscoA340, Christine Johnstone, Joseph2302, TheFrog001, Ewan-M, Anthony O’Neil, Tom Morris, SisterLondon, APK, Colin, Arild Vågen, Ruth Sharville, mazzon888, JRennocks, Anthony Webb, ClemRutter, Des Blenkinsopp, Mr Ignavy, Jeremy Keith, Christine Matthews, N Chadwick ו-Wikimedia Commons (נחלת הכלל).';
 
 const n=Math.ceil((new Date('2027-01-13T08:00:00+02:00')-new Date())/864e5);
 document.getElementById('count').textContent=n>1?`עוד ${n} ימים ללונדון`:n===1?'מחר טסות!':'כבר בלונדון';
