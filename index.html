@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לונדון בינואר</title>
+<meta name="claude:search" content="אפליקציית טיול אישית לשישה ימים בלונדון בינואר: יום אחרי יום עם שעות, מסעדות, ברים, שופינג, שווקים והופעות. עיצוב בריטי חורפי בזכוכית חלבית על רקע מפת רכבת תחתית דהויה, עם אוטובוס אדום שנוסע בגלילה, שלג ושלטי Underground. לכל מקום יש תמונה, ציון, תקציר ביקורות, מפה ואתר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, personal London winter keepsake for two friends; polished, festive, a bit cheeky.
+   IDEA: London Underground signage on frosted glass: roundels, line colours, station boards, over a faded Tube map.
+   PICTURE: a night skyline with Big Ben, the Eye and Tower Bridge; a red double-decker drives left to right as you scroll.
+   COLOUR and TYPE: Underground navy, pillar-box red, Tube blue; Rubik throughout (clean, Johnston-like).
+   LAYOUT: hero, letter, six separate days, then shows, shopping, food and drink, Israeli picks, all places, winter, tips. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eef6,#071127);--ink:light-dark(#0b1a36,#eef2fa);--mute:light-dark(#53617a,#a3b2cd);
+--glass:light-dark(rgba(255,255,255,.62),rgba(16,30,62,.58));--glass2:light-dark(rgba(255,255,255,.85),rgba(24,42,82,.82));
+--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));--line:light-dark(rgba(11,26,54,.1),rgba(255,255,255,.12));
+--red:#dc241f;--blue:#0019a8;--blue-ink:light-dark(#0019a8,#93a8ff);--navy:#0b1f44;
+--blur:blur(18px) saturate(160%);--r:22px;--shadow:inset 0 1px 0 var(--edge),0 18px 40px -26px rgba(5,15,40,.55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.map-bg{position:fixed;inset:-4%;z-index:-1;background:url(imgs/tubemap.svg) center/1500px auto repeat;opacity:.07;filter:blur(1.2px) saturate(.6);pointer-events:none}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.2vw,42px)}h3{font-size:19px;font-weight:600}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(34px,5vw,64px) 0}
+.note{color:var(--mute);margin:8px 0 0;max-width:64ch;font-size:15px}
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--edge);box-shadow:var(--shadow)}
+.sign{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--blue-ink);margin-bottom:10px;text-transform:uppercase;direction:ltr}
+.sign::before{content:"";width:26px;height:26px;border-radius:50%;border:6px solid var(--red);background:linear-gradient(transparent 36%,var(--blue) 36% 64%,transparent 64%);flex:none}
+#prog{position:fixed;top:0;inset-inline:0;height:4px;background:rgba(11,31,68,.15);z-index:40}
+#prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red)}
+#prog svg{position:absolute;top:2px;left:0;width:34px;height:20px;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="map-bg" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"><i></i><svg id="minibus" viewBox="0 0 34 20"><rect x="1" y="1" width="32" height="15" rx="3" fill="#dc241f"/><rect x="4" y="4" width="24" height="4" rx="1" fill="#fff" opacity=".85"/><circle cx="8" cy="17" r="2.6" fill="#111"/><circle cx="26" cy="17" r="2.6" fill="#111"/></svg></div>
+
+<style>
+.hero{position:relative;color:#fff;overflow:hidden;isolation:isolate;background:#061027}
+.scene{position:relative;height:clamp(460px,64vw,640px)}
+.scene>svg:not(.busx){position:absolute;inset:0;width:100%;height:100%}
+.busx{position:absolute;height:auto;left:0;bottom:6%;width:clamp(150px,19vw,250px);will-change:transform;z-index:4;filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.busx .wheel{transform-box:fill-box;transform-origin:center}
+.htxt{position:absolute;inset:clamp(16px,3.4vw,40px) max(4vw,16px) auto;display:flex;justify-content:flex-end;z-index:3}
+.hcard{max-width:470px;border-radius:28px;padding:clamp(18px,3vw,30px);background:rgba(10,22,52,.38);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px rgba(0,0,0,.6)}
+.hcard .en{direction:ltr;text-align:right;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#ffd5d3;margin:0 0 8px}
+.hcard h1{font-size:clamp(40px,7vw,76px);font-weight:800;line-height:1}
+.hcard h1 span{color:#ff5a54}
+.hcard p{margin:12px 0 0;font-size:clamp(15px,1.8vw,18px);color:#e6ecf9;max-width:42ch}
+.hpills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hp{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.hp.count{background:#fff;color:var(--red);font-weight:700;border:0}
+.hp.dot::before{content:"";width:16px;height:16px;border-radius:50%;border:4px solid var(--red);background:linear-gradient(transparent 34%,var(--blue) 34% 66%,transparent 66%);box-sizing:border-box}
+@media(max-width:600px){.scene{height:360px}.htxt{position:relative;inset:auto;padding:0 12px;margin-top:-6px}.hcard{border-radius:22px;width:100%;background:rgba(10,22,52,.72)}.hcard h1{font-size:44px}.busx{bottom:5%;width:150px}.hero{padding-bottom:18px}}
+</style>
+<header class="hero" id="top">
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 1400 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040a1c"/><stop offset=".55" stop-color="#11285a"/><stop offset="1" stop-color="#3a5a9a"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+        <radialGradient id="lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd877" stop-opacity=".85"/><stop offset="1" stop-color="#ffd877" stop-opacity="0"/></radialGradient>
+        <linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a78"/><stop offset="1" stop-color="#0a1736"/></linearGradient>
+        <pattern id="win" width="14" height="16" patternUnits="userSpaceOnUse"><rect width="14" height="16" fill="#132a5c"/><rect x="4" y="4" width="5" height="7" fill="#ffd877" opacity=".55"/></pattern>
+      </defs>
+      <rect width="1400" height="640" fill="url(#sky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.4"/><circle cx="300" cy="40" r="1"/><circle cx="520" cy="90" r="1.3"/><circle cx="760" cy="50" r="1"/><circle cx="980" cy="80" r="1.5"/><circle cx="1180" cy="40" r="1.1"/><circle cx="1320" cy="110" r="1"/><circle cx="640" cy="140" r="1"/></g>
+      <circle cx="1210" cy="120" r="110" fill="url(#glow)"/><circle cx="1210" cy="120" r="38" fill="#fff6dc"/>
+      <!-- far skyline: Shard, Gherkin, St Paul's -->
+      <g fill="#122957">
+        <path d="M1010 420V150l34 270z"/>
+        <path d="M930 420V300q0-80 30-110 30 30 30 110v120z"/>
+        <path d="M290 420V330h30v-28q0-46 50-60 50 14 50 60v28h30v90z"/><path d="M366 242h8v-30h-8z"/>
+        <rect x="0" y="360" width="1400" height="80"/>
+        <path d="M0 360v-40h60v-30h40v70zM180 360v-60h50v60zM1120 360v-80h40v-30h30v110zM1260 360v-50h80v50z"/>
+      </g>
+      <!-- London Eye -->
+      <g transform="translate(1170 300)">
+        <circle r="150" fill="none" stroke="#8fb0ff" stroke-width="3" opacity=".85"/>
+        <circle r="142" fill="none" stroke="#8fb0ff" stroke-width="1.2" opacity=".5"/>
+        <g stroke="#8fb0ff" stroke-width="1" opacity=".55"><path d="M-150 0H150M0-150V150M-106-106L106 106M106-106L-106 106M-139-57L139 57M139-57L-139 57M-57-139L57 139M57-139L-57 139"/></g>
+        <g fill="#ffe7a0"><circle cx="0" cy="-150" r="5"/><circle cx="106" cy="-106" r="5"/><circle cx="150" cy="0" r="5"/><circle cx="106" cy="106" r="5"/><circle cx="-106" cy="106" r="5"/><circle cx="-150" cy="0" r="5"/><circle cx="-106" cy="-106" r="5"/><circle cx="57" cy="-139" r="4"/><circle cx="139" cy="-57" r="4"/><circle cx="-57" cy="-139" r="4"/><circle cx="-139" cy="-57" r="4"/></g>
+        <circle r="10" fill="#8fb0ff"/>
+        <path d="M-54 200L0 0 54 200" stroke="#1e3b7a" stroke-width="8" fill="none"/>
+      </g>
+      <!-- Palace of Westminster + Big Ben -->
+      <g>
+        <rect x="430" y="360" width="300" height="110" fill="url(#win)"/>
+        <path d="M430 360l10-22 10 22zM470 360l10-22 10 22zM510 360l10-22 10 22zM550 360l10-22 10 22zM590 360l10-22 10 22zM630 360l10-22 10 22zM670 360l10-22 10 22zM700 360l10-22 10 22z" fill="#16306a"/>
+        <g transform="translate(730 0)">
+          <rect x="0" y="210" width="74" height="260" fill="url(#win)"/>
+          <rect x="-6" y="196" width="86" height="16" fill="#1b3a7a"/>
+          <rect x="4" y="128" width="66" height="68" fill="#1b3a7a"/>
+          <circle cx="37" cy="162" r="25" fill="#fff1c4"/><circle cx="37" cy="162" r="25" fill="none" stroke="#c9a23a" stroke-width="3"/>
+          <path d="M37 162V146M37 162l11 6" stroke="#0b1f44" stroke-width="3" stroke-linecap="round"/>
+          <path d="M4 128L37 46l33 82z" fill="#1b3a7a"/><path d="M35 46h4V24h-4z" fill="#c9a23a"/>
+          <rect x="0" y="125" width="74" height="5" fill="#eef3ff" opacity=".9"/>
+        </g>
+        <rect x="428" y="356" width="304" height="5" fill="#eef3ff" opacity=".85"/>
+      </g>
+      <!-- Tower Bridge -->
+      <g transform="translate(150 40) scale(.9)" fill="#173270">
+        <path d="M0 470V330h46v-80l23-30 23 30v80h46v140zM230 470V330h46v-80l23-30 23 30v80h46v140z"/>
+        <path d="M138 352h92v16h-92zM138 270h92v12h-92z"/>
+        <path d="M-140 420q70-70 140-72v18q-70 6-140 70zM368 348q70 2 140 72v16q-70-64-140-70z"/>
+        <g fill="#ffd877" opacity=".7"><rect x="16" y="350" width="14" height="20"/><rect x="246" y="350" width="14" height="20"/><rect x="62" y="262" width="12" height="18"/><rect x="292" y="262" width="12" height="18"/></g>
+        <path d="M40 250h58M270 250h58" stroke="#eef3ff" stroke-width="5" opacity=".85"/>
+      </g>
+      <!-- river -->
+      <rect y="470" width="1400" height="50" fill="url(#river)"/>
+      <g stroke="#ffd877" stroke-width="3" opacity=".35"><path d="M440 486h40M452 500h20M690 492h40M940 488h30M1200 496h50"/></g>
+      <!-- road -->
+      <rect y="520" width="1400" height="120" fill="#0a1532"/>
+      <rect y="516" width="1400" height="8" fill="#e8eef9" opacity=".95"/>
+      <path d="M0 590h1400" stroke="#fff" stroke-width="4" stroke-dasharray="46 34" opacity=".22"/>
+      <!-- lamps & phone box -->
+      <g transform="translate(70 0)"><circle cy="420" r="70" fill="url(#lamp)"/><path d="M-3 522V432h6v90z" fill="#050b1d"/><path d="M-13 414h26l-5 18h-16z" fill="#ffd877"/><path d="M-15 408h30l-15-12z" fill="#050b1d"/></g>
+      <g transform="translate(1330 0)"><circle cy="420" r="70" fill="url(#lamp)"/><path d="M-3 522V432h6v90z" fill="#050b1d"/><path d="M-13 414h26l-5 18h-16z" fill="#ffd877"/><path d="M-15 408h30l-15-12z" fill="#050b1d"/></g>
+      <g transform="translate(1220 412)"><rect width="48" height="110" rx="3" fill="#c0122a"/><path d="M-3 0q27-14 54 0z" fill="#c0122a"/><rect x="6" y="7" width="36" height="8" fill="#111"/><g fill="#ffe7a0" opacity=".85"><rect x="8" y="24" width="14" height="44"/><rect x="26" y="24" width="14" height="44"/></g><path d="M-3 -2q27-14 54 0" stroke="#eef3ff" stroke-width="4" fill="none"/></g>
+    </svg>
+    <svg class="busx" id="bus" viewBox="0 0 360 200" aria-hidden="true">
+      <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef3b35"/><stop offset="1" stop-color="#a80f18"/></linearGradient>
+      <linearGradient id="gl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#ffd36b"/></linearGradient></defs>
+      <rect x="4" y="6" width="350" height="170" rx="22" fill="url(#bg1)"/>
+      <rect x="4" y="88" width="350" height="7" fill="#7a0911"/>
+      <rect x="12" y="2" width="334" height="8" rx="4" fill="#eef3ff"/>
+      <rect x="14" y="12" width="278" height="30" rx="6" fill="#111"/>
+      <text x="153" y="34" font-size="21" font-weight="800" fill="#ffcc00" text-anchor="middle" font-family="Rubik,Arial" letter-spacing="1">YAEL &amp; MORAN</text>
+      <g fill="url(#gl1)"><rect x="298" y="12" width="0" height="0"/><rect x="18" y="48" width="62" height="34" rx="6"/><rect x="88" y="46" width="62" height="34" rx="6"/><rect x="158" y="46" width="62" height="34" rx="6"/><rect x="228" y="46" width="62" height="34" rx="6"/><rect x="298" y="48" width="46" height="32" rx="8"/><rect x="18" y="102" width="62" height="36" rx="6"/><rect x="88" y="102" width="62" height="36" rx="6"/><rect x="158" y="102" width="62" height="36" rx="6"/><rect x="296" y="102" width="48" height="58" rx="6"/></g>
+      <rect x="232" y="102" width="44" height="70" rx="5" fill="#2a0a12" opacity=".8"/>
+      <text x="321" y="74" font-size="22" font-weight="800" fill="#111" text-anchor="middle" font-family="Rubik,Arial">13</text>
+      <rect x="340" y="144" width="14" height="12" rx="3" fill="#fff6c9"/>
+      <g class="wheel" id="w1"><circle cx="72" cy="176" r="24" fill="#111"/><circle cx="72" cy="176" r="11" fill="#9aa"/><path d="M72 165v22M61 176h22" stroke="#444" stroke-width="3"/></g>
+      <g class="wheel" id="w2"><circle cx="282" cy="176" r="24" fill="#111"/><circle cx="282" cy="176" r="11" fill="#9aa"/><path d="M282 165v22M271 176h22" stroke="#444" stroke-width="3"/></g>
+    </svg>
+  </div>
+    <div class="htxt"><div class="hcard">
+      <p class="en">Welcome to London, Yael &amp; Moran</p>
+      <h1>לונדון <span>בינואר</span></h1>
+      <p>שישה ימים של שופינג, אוכל טוב, ABBA ו"השטן לובשת פראדה". התוכנית נתפרה במיוחד בשבילכן, יעל ומורן.</p>
+      <div class="hpills">
+        <span class="hp count" id="count">…</span>
+        <span class="hp">13–18.1.2027</span>
+        <a class="hp dot" href="https://www.google.com/maps/search/?api=1&query=Radisson%20Blu%20Hotel%20London%20Bond%20Street" target="_blank" rel="noopener">Radisson Blu · Bond Street</a>
+        <span class="hp">✈ פרטי הטיסות בקרוב</span>
+      </div>
+    </div></div>
+</header>
+
+<style>
+.letter{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.paper{position:relative;border-radius:var(--r);padding:clamp(22px,3.4vw,38px)}
+.paper .seal{position:absolute;top:-20px;left:26px;width:58px;height:58px;border-radius:50%;border:10px solid var(--red);background:var(--glass2)}
+.paper .seal::after{content:"Y&M";position:absolute;left:-16px;right:-16px;top:50%;translate:0 -50%;background:var(--blue);color:#fff;font:700 12px/1 Rubik,system-ui,sans-serif;padding:5px 0;text-align:center;direction:ltr}
+.paper h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
+.paper p{margin:0 0 12px;max-width:62ch}
+.paper .bye{font-weight:600;color:var(--red);direction:ltr;text-align:right}
+.facts{display:grid;gap:10px}
+.fact{display:flex;gap:14px;align-items:center;border-radius:18px;padding:12px 16px}
+.fact b{font:800 26px/1 Rubik,system-ui,sans-serif;color:var(--red);min-width:56px;text-align:center}
+.fact span{font-size:15px}
+.roundels{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 20px;margin-top:clamp(24px,4vw,40px)}
+.rd{text-decoration:none;text-align:center;width:88px;font-size:13px;font-weight:500;color:var(--ink)}
+.rd i{position:relative;display:block;width:72px;height:72px;margin:0 auto 8px;border-radius:50%;border:11px solid var(--red);background:var(--glass2);transition:transform .25s}
+.rd i::after{content:attr(data-t);position:absolute;left:-16px;right:-16px;top:50%;translate:0 -50%;background:var(--blue);color:#fff;font:700 11px/1 Rubik,system-ui,sans-serif;padding:5px 0;text-align:center;letter-spacing:.06em}
+.rd:hover i{transform:translateY(-3px)}
+@media(max-width:760px){.letter{grid-template-columns:1fr}}
+@media(max-width:600px){.rd{width:74px}.rd i{width:60px;height:60px;border-width:9px}.rd i::after{font-size:10px;left:-13px;right:-13px}}
+</style>
+<section class="band" id="hello"><div class="wrap">
+  <div class="letter">
+    <div class="paper glass">
+      <div class="seal" aria-hidden="true"></div>
+      <span class="sign">Mind the gap</span>
+      <h2>יעל ומורן, לונדון מחכה לכן</h2>
+      <p>תכננו לכן שישה ימים בדיוק במידה שלכן: שופינג מבוקר עד ערב, ארוחות שמדברים עליהן, ושני ערבים בלתי נשכחים: <b>ABBA Voyage</b> ביום חמישי ו<b>השטן לובשת פראדה</b> בשבת.</p>
+      <p>ינואר הוא חודש הסיילים של לונדון. המלון ממוקם על אוקספורד סטריט, מול תחנת Bond Street, כך שבין סיבוב קניות לסיבוב קניות אפשר לקפוץ לחדר ולהוריד שקיות.</p>
+      <p>לכל מקום באפליקציה יש תמונה, ציון מגוגל, מה כותבים עליו בביקורות, מפה ואתר. על כל כרטיס יש לב שאפשר לסמן כשמשהו כבר נעשה, והסימון נשמר בטלפון.</p>
+      <p class="bye">Have the time of your lives · Cheers!</p>
+    </div>
+    <div class="facts">
+      <div class="fact glass"><b>6</b><span>ימים: רביעי 13.1 עד שני 18.1</span></div>
+      <div class="fact glass"><b id="nplaces">40</b><span>מקומות נבחרים, לכל אחד תמונה, ציון, מפה ואתר</span></div>
+      <div class="fact glass"><b>2</b><span>ערבים גדולים: ABBA Voyage והשטן לובשת פראדה</span></div>
+      <div class="fact glass"><b dir="ltr">2°–8°</b><span>טמפרטורה רגילה בינואר. השמש שוקעת בערך ב-16:20, אז את השופינג שמים בבוקר</span></div>
+    </div>
+  </div>
+  <nav class="roundels" aria-label="קפיצה לחלקים">
+    <a class="rd" href="#day1"><i data-t="WED 13"></i>רביעי</a>
+    <a class="rd" href="#day2"><i data-t="THU 14"></i>חמישי</a>
+    <a class="rd" href="#day3"><i data-t="FRI 15"></i>שישי</a>
+    <a class="rd" href="#day4"><i data-t="SAT 16"></i>שבת</a>
+    <a class="rd" href="#day5"><i data-t="SUN 17"></i>ראשון</a>
+    <a class="rd" href="#day6"><i data-t="MON 18"></i>שני</a>
+    <a class="rd" href="#shows"><i data-t="SHOWS"></i>הופעות</a>
+    <a class="rd" href="#shop"><i data-t="SHOPPING"></i>שופינג</a>
+    <a class="rd" href="#food"><i data-t="FOOD"></i>מסעדות וברים</a>
+    <a class="rd" href="#israelis"><i data-t="ISRAELI"></i>הישראלים ממליצים</a>
+    <a class="rd" href="#explore"><i data-t="ALL"></i>כל המקומות</a>
+  </nav>
+</div></section>
+
+<style>
+/* buttons styled like the Tube route panel */
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lk{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:6px 16px 6px 12px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--glass2);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .2s,box-shadow .2s}
+.lk:hover{transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(0,25,168,.6)}
+.lk.map::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:4px solid var(--red);box-sizing:border-box;background:linear-gradient(transparent 34%,var(--blue) 34% 66%,transparent 66%)}
+.lk.site::before{content:"";flex:none;width:24px;height:12px;background:radial-gradient(circle at 50% 50%,#fff 3px,#0b1a36 3px 5px,transparent 5.5px),linear-gradient(transparent 4px,var(--blue) 4px 8px,transparent 8px)}
+.lk.site::after{content:"↗";font-size:13px;opacity:.7}
+.lk.plain{padding-inline:14px}
+/* day sections */
+.day{position:relative}
+.board{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;border-radius:26px;padding:clamp(16px,2.6vw,26px);margin-bottom:16px;position:relative;overflow:hidden}
+.board::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:var(--lc)}
+.big-roundel{position:relative;width:clamp(96px,14vw,136px);aspect-ratio:1;border-radius:50%;border:clamp(16px,2.2vw,22px) solid var(--red);background:var(--glass2)}
+.big-roundel span{position:absolute;left:-22%;right:-22%;top:50%;translate:0 -50%;background:var(--blue);color:#fff;text-align:center;padding:7px 0;font:700 clamp(12px,1.6vw,16px)/1 Rubik;letter-spacing:.1em;direction:ltr}
+.board .dn{font-size:13px;font-weight:600;color:var(--mute);direction:ltr;text-align:right;letter-spacing:.14em;text-transform:uppercase}
+.board h2{font-size:clamp(26px,4vw,42px);margin:4px 0 6px}
+.board .sub{color:var(--mute);font-size:15px;margin:0}
+.board .greet{margin:12px 0 0;font-size:15px;max-width:66ch;padding:10px 14px;border-radius:14px;background:light-dark(rgba(220,36,31,.07),rgba(220,36,31,.14));border-inline-start:4px solid var(--red)}
+.platform{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.platform span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px;background:var(--navy);color:#fff}
+.platform span i{width:16px;height:6px;border-radius:3px;background:var(--lc)}
+.drow{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.tube{position:sticky;top:18px;border-radius:var(--r);padding:18px 16px 14px}
+.tube .lname{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:12px}
+.tube .lname i{width:30px;height:8px;border-radius:4px;background:var(--lc)}
+.tube ol{list-style:none;margin:0;padding:0;position:relative}
+.tube ol::before{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:14px;width:8px;border-radius:4px;background:var(--lc)}
+.tube li button{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:start;padding:6px 6px 6px 0;border-radius:12px;min-height:42px;transition:background .2s}
+.tube li button:hover,.tube li button.on{background:var(--glass2)}
+.tube .st{flex:none;width:36px;height:34px;display:grid;place-items:center}
+.tube .st b{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #0b1a36;transition:transform .25s,border-color .25s}
+.tube li button.on .st b{border-color:var(--red);transform:scale(1.25)}
+.tube .tm{font-weight:700;direction:ltr;min-width:44px;font-size:14px}
+.tube .nm{font-size:14px;line-height:1.3}
+.routebtn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:11px;font-size:14px}
+.routebtn::before{content:"";width:18px;height:18px;border-radius:50%;border:4px solid var(--red);box-sizing:border-box;background:linear-gradient(transparent 34%,#fff 34% 66%,transparent 66%)}
+.stops{display:flex;flex-direction:column;gap:14px}
+.stop{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);border-radius:var(--r);overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.stop.on{border-color:var(--red);box-shadow:inset 0 1px 0 var(--edge),0 22px 46px -24px rgba(220,36,31,.55)}
+.pic{position:relative;min-height:220px;background:#0b1f44;overflow:hidden}
+.pic img{position:absolute;inset:0;transition:transform .6s}
+.stop:hover .pic img{transform:scale(1.04)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,12,30,.0) 50%,rgba(5,12,30,.45))}
+.pic .time{position:absolute;top:12px;right:12px;z-index:1;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#0b1a36;font-weight:700;font-size:15px;border-radius:999px;padding:3px 12px;direction:ltr}
+.pic .tag{position:absolute;bottom:12px;right:12px;z-index:1;background:var(--red);color:#fff;font-weight:600;font-size:12px;border-radius:6px;padding:3px 10px}
+.pic .tag.blue{background:var(--blue)}
+.cap{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cap h3{font-size:20px}
+.cap p{margin:0;font-size:15px}
+.rate{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.rate b{color:var(--ink);font-size:14px}.stars{color:#e0a500;letter-spacing:1px}
+.say{background:var(--glass2);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--mute)}
+.say strong{color:var(--ink);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mute)}
+.acts{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;flex-wrap:wrap}
+.heart{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.heart svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.8}
+.heart[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+@media(max-width:900px){.stop{grid-template-columns:1fr}.pic{min-height:0;aspect-ratio:16/9}}
+@media(max-width:760px){.drow{grid-template-columns:1fr}.tube{position:static}}
+@media(max-width:600px){.board{grid-template-columns:1fr;text-align:start}.big-roundel{width:88px;border-width:14px}.cap{padding:12px 14px}.say{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+</style>
+<main id="days"></main>
+
+<style>
+.shows{position:relative;color:#fff;background:linear-gradient(160deg,#0b1f44,#16224f 60%,#3a0d1a)}
+.shows .sign{color:#ffd5d3}.shows .note{color:#c3cfe9}
+.marquee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.show{border-radius:var(--r);overflow:hidden;background:rgba(255,255,255,.07);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.16);display:grid;grid-template-rows:auto 1fr}
+.show .pic{aspect-ratio:16/8;min-height:0}
+.show .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px}
+.show h3{font-size:clamp(24px,3vw,30px);font-weight:700}
+.show .when{display:inline-flex;align-self:flex-start;background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:5px 12px;font-size:14px}
+.show p{margin:0;color:#dbe3f5;font-size:15px}
+.show dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.show dt{color:#a7b6d8;font-weight:600}.show dd{margin:0}
+.shows .lk{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+.alts{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.alt{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.alt b{font-size:17px;font-weight:600}.alt small{color:#b9c6e4;font-size:13px}
+@media(max-width:760px){.marquee{grid-template-columns:1fr}}
+</style>
+<section class="band shows" id="shows"><div class="wrap">
+  <span class="sign">Tonight on stage</span>
+  <h2>שני ערבים גדולים</h2>
+  <p class="note">את שתי ההופעות כדאי להזמין כבר עכשיו. בינואר יש בווסט אנד יותר מקומות פנויים ומחירים טובים יותר, אבל ABBA Voyage מתמלא גם בחורף.</p>
+  <div class="marquee" id="marquee"></div>
+</div></section>
+
+<style>
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:20px}
+.gx{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.gx .pic{aspect-ratio:16/9;min-height:0}
+.gx .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gx.hero2{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.gx.hero2 .pic{aspect-ratio:auto;min-height:280px}
+.gx .k{font-size:13px;font-weight:600;color:var(--red)}
+.gx h3{font-size:23px;font-weight:700}.gx p{margin:0;font-size:15px}
+.brands{display:flex;flex-wrap:wrap;gap:6px}
+.brands span{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--glass2)}
+.gx dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+.gx dt{font-weight:600;color:var(--mute)}.gx dd{margin:0}
+.info{margin-top:16px;border-radius:18px;padding:14px 16px;font-size:15px}
+@media(max-width:760px){.gx.hero2{grid-template-columns:1fr}.gx.hero2 .pic{aspect-ratio:16/9;min-height:0}}
+</style>
+<section class="band" id="shop"><div class="wrap">
+  <span class="sign">The January Sales</span>
+  <h2>מדריך השופינג</h2>
+  <p class="note">הסיילים של החורף מתחילים בבוקסינג דיי (26 בדצמבר) ונמשכים עד אמצע ינואר, עם הורדות נוספות לקראת הסוף.</p>
+  <div class="guide" id="guide"></div>
+  <div class="info glass"><b>טיפ לקניות גדולות:</b> אין באנגליה החזר מע״מ בשדה התעופה. בחנויות שמציעות משלוח ישירות לכתובת בחו״ל אפשר לקנות בלי מע״מ, אז שווה לשאול.</div>
+</div></section>
+
+<style>
+.fd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.fdc{border-radius:var(--r);padding:20px 16px 12px}
+.fdc.night{background:rgba(8,18,44,.72);color:#fff;border-color:rgba(255,255,255,.14)}
+.fdc h3{font-size:24px;font-weight:700;margin-bottom:10px}
+.fdl{list-style:none;margin:0;padding:0}
+.fdl li+li{border-top:1px solid var(--line)}
+.fdc.night .fdl li+li{border-color:rgba(255,255,255,.12)}
+.fdl button{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;border-radius:14px;padding:9px 6px;text-align:start;background:none;color:inherit;transition:background .2s}
+.fdl button:hover{background:var(--glass2)}
+.fdc.night .fdl button:hover{background:rgba(255,255,255,.08)}
+.fdl .th{width:58px;height:58px;border-radius:14px;overflow:hidden}
+.fdl b{display:block;font-weight:600}.fdl small{display:block;font-size:13px;opacity:.72}
+.when{font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;white-space:nowrap;background:var(--blue);color:#fff}
+.when.x{background:transparent;border:1px solid currentColor;opacity:.7}
+@media(max-width:760px){.fd{grid-template-columns:1fr}}
+</style>
+<section class="band" id="food"><div class="wrap">
+  <span class="sign">Eat &amp; drink</span>
+  <h2>מסעדות וברים</h2>
+  <p class="note">כל המסעדות והברים של הטיול במקום אחד, עם היום שבו הם במסלול. מה שמסומן "בונוס" אפשר להחליף בו ארוחה או ערב. לחיצה פותחת פרטים מלאים.</p>
+  <div class="fd">
+    <div class="fdc glass"><span class="sign">Restaurants</span><h3>איפה אוכלים</h3><ul class="fdl" id="eatlist"></ul></div>
+    <div class="fdc glass night"><span class="sign" style="color:#ffd5d3">Bars</span><h3>איפה יוצאים</h3><ul class="fdl" id="barlist"></ul></div>
+  </div>
+</div></section>
+
+<style>
+.isr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.ic{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;text-align:start;padding:0;border:1px solid var(--edge)}
+.ic .pic{aspect-ratio:16/10;min-height:0}
+.ic .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.ic .who{font-size:12px;font-weight:600;color:var(--blue-ink)}
+.ic h3{font-size:19px}.ic p{margin:0;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="israelis"><div class="wrap">
+  <span class="sign">Israeli picks</span>
+  <h2>הישראלים של לונדון ממליצים</h2>
+  <p class="note">מסעדות של שפים ישראלים בלונדון, והמקומות שהם עצמם אוהבים. את Beigel Bake ואת Fabrique ממליצים השפים שרית פקר ואיתמר סרולוביץ׳ מ-Honey &amp; Co. כל אחת מהן יכולה להחליף ארוחה במסלול.</p>
+  <div class="isr" id="isr"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:500}
+.chip[aria-pressed=true]{background:var(--red);color:#fff;border-color:transparent}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:10px}
+.tile{position:relative;aspect-ratio:4/5;border:0;padding:0;border-radius:18px;overflow:hidden;color:#fff;text-align:start;background:#0b1f44}
+.tile img{position:absolute;inset:0;transition:transform .5s}
+.tile:hover img{transform:scale(1.06)}
+.tile .nm{position:absolute;inset:auto 8px 8px 8px;padding:7px 10px;border-radius:12px;background:rgba(8,18,44,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:clamp(12px,1.6vw,15px);line-height:1.25}
+.tile .nm small{display:block;font-weight:400;opacity:.8;font-size:11px}
+.tile .rt{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.88);color:#0b1a36;font-weight:700;font-size:12px;border-radius:999px;padding:2px 8px;direction:ltr}
+dialog{padding:0;border:1px solid var(--edge);border-radius:26px;max-width:470px;width:calc(100% - 24px);max-height:90vh;background:var(--glass2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,12,30,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog .pic{aspect-ratio:16/10;min-height:0}
+dialog .in{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px}
+dialog .in p{margin:0}
+</style>
+<section class="band" id="explore"><div class="wrap">
+  <span class="sign">All stations</span><h2>כל המקומות</h2>
+  <p class="note">לחיצה על תמונה פותחת תיאור, ציון מגוגל, תקציר ביקורות, שעות פתיחה בתאריכים שלכן, מפה ואתר.</p>
+  <div class="chips" id="chips"></div>
+  <div class="ex" id="ex"></div>
+</div></section>
+
+<style>
+.winter{color:#fff;background:linear-gradient(180deg,#0b1f44,#1a3a7a)}
+.winter .sign{color:#cfe0ff}.winter .note{color:#cdd8ef}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
+.wc{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.wc .pic{aspect-ratio:16/9;min-height:0}
+.wc .bd{padding:14px 16px 16px}
+.wc h3{font-size:19px;margin-bottom:6px}.wc p{margin:0 0 10px;font-size:14px;color:#dbe4f7}
+.wc .lk{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)}
+</style>
+<section class="band winter" id="winter"><div class="wrap">
+  <span class="sign">Winter in London</span>
+  <h2>חורף בלונדון</h2>
+  <p class="note">לונדון של ינואר: מעילים, תה חם, סיילים, ברים עם אור עמום ולפעמים גם קצת שלג.</p>
+  <div class="wgrid" id="wgrid"></div>
+</div></section>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.tc{border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.tc::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--tcol)}
+.tc h3{margin-bottom:10px;font-weight:700}.tc ul{margin:0;padding-inline-start:18px}.tc li{margin-bottom:6px;font-size:15px}
+.pack{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
+.pack label{display:flex;gap:12px;align-items:center;min-height:50px;border-radius:14px;padding:0 16px;cursor:pointer;font-weight:500}
+.pack input{width:20px;height:20px;accent-color:var(--red)}
+.credit{padding:20px 0 140px;font-size:12px;color:var(--mute)}
+.credit summary{cursor:pointer}
+</style>
+<section class="band" id="tips"><div class="wrap">
+  <span class="sign">Good to know</span><h2 style="margin-bottom:18px">מה חשוב לדעת</h2>
+  <div class="tips">
+    <div class="tc glass" style="--tcol:var(--red)"><h3>לפני הטיסה</h3><ul>
+      <li><b>ETA חובה:</b> ישראלים לא יכולים לעלות לטיסה לבריטניה בלי אישור נסיעה אלקטרוני. מגישים באפליקציה UK ETA או ב-GOV.UK. העלות בערך 16–20 ליש״ט, והאישור תקף שנתיים. התשובה מגיעה בדרך כלל תוך כמה שעות, אבל לא כדאי להשאיר את זה לרגע האחרון.</li>
+      <li>מתאם לשקע בריטי עם שלושה פינים (Type G).</li></ul></div>
+    <div class="tc glass" style="--tcol:var(--blue)"><h3>תחבורה</h3><ul>
+      <li>לא צריך כרטיס Oyster: מצמידים בשער את כרטיס האשראי או את הטלפון, ויש תקרה יומית למחיר הנסיעות.</li>
+      <li>קו Elizabeth (הסגול) עוצר ב-Bond Street, מול המלון, ונוסע ישר להית׳רו, לסטרטפורד ול-Liverpool Street.</li>
+      <li>מונית שחורה עוצרים ביד ברחוב. Uber עובד מצוין.</li></ul></div>
+    <div class="tc glass" style="--tcol:#9364cc"><h3>הזמנות מראש</h3><ul>
+      <li><b>עכשיו:</b> ABBA Voyage, השטן לובשת פראדה, Amazonico, Sushisamba ו-sketch.</li>
+      <li><b>Circolo Popolare:</b> ההזמנות נפתחות חודש מראש, ב-09:00 בבוקר. לארוחה ב-17.1 מזמינים ב-17.12.</li>
+      <li>Sky Garden: הכניסה חינם, אבל רק עם הזמנה באתר.</li></ul></div>
+    <div class="tc glass" style="--tcol:#00782a"><h3>במסעדות ובחנויות</h3><ul>
+      <li>ברוב המסעדות מתווספים לחשבון דמי שירות של 12.5%. כדאי לבדוק לפני שמוסיפים טיפ.</li>
+      <li>ביום ראשון החנויות הגדולות פותחות בערך ב-11:30–12:00 ונסגרות ב-18:00.</li>
+      <li>"Cheers" אומרים בלונדון על הכל, גם במקום תודה.</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="pack" style="padding-top:0"><div class="wrap">
+  <span class="sign">Packing</span><h2>מה לארוז</h2>
+  <p class="note">בינואר יש בדרך כלל 2–8 מעלות, עם רוח ולפעמים גשם. הסימונים נשמרים בטלפון.</p>
+  <ul class="pack" id="packlist"></ul>
+  <details class="credit"><summary>קרדיט לתמונות</summary><p id="credits"></p></details>
+</div></section>
+
+<style>
+.dock{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));width:min(1060px,calc(100vw - 20px));transform:translate(-50%,160%);z-index:30;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:translate(-50%,0)}
+.dk{display:flex;gap:4px;padding:6px;border-radius:20px;background:rgba(6,16,40,.96);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.28);box-shadow:0 0 0 4px light-dark(rgba(255,255,255,.7),rgba(0,0,0,.35)),0 20px 50px -12px rgba(0,0,0,.75)}
+.dk a,.dk button{flex:1 1 0;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:14px;background:none;text-decoration:none;color:#fff;padding:4px 2px;transition:background .25s}
+.dk a.on{background:var(--red)}.dk a.on .mr{border-color:#fff}
+.dk .mr{position:relative;width:24px;height:24px;border-radius:50%;border:5px solid var(--red);background:transparent;box-sizing:border-box}
+.dk .mr::after{content:"";position:absolute;left:-7px;right:-7px;top:50%;height:6px;translate:0 -50%;background:var(--blue)}
+.dk a.on .mr{background:#fff}
+.dk small{font-size:12px;font-weight:500;white-space:nowrap}
+.dk .x{flex:0 0 46px;color:#a7b6d8;font-size:18px}
+.fabs{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:var(--fabb,14px);z-index:31;display:flex;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s,bottom .45s}
+.fabs.show{opacity:1;pointer-events:auto}
+.fab{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);background:rgba(6,16,40,.96);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);color:#fff;font-size:20px;text-decoration:none;box-shadow:0 10px 28px -10px rgba(0,0,0,.6)}
+.fab[aria-pressed=false]{opacity:.55}
+.fab.menu{display:none;background:var(--red)}
+.collapsed .fab.menu{display:grid}
+.snow{position:fixed;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+.snow.off{display:none}
+.snow i{position:absolute;top:-6vh;color:#fff;font-style:normal;line-height:1;text-shadow:0 0 6px rgba(140,180,255,.8),0 0 2px rgba(10,20,40,.4);animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(var(--dx),55vh,0) rotate(180deg)}100%{transform:translate3d(calc(var(--dx)*-.5),112vh,0) rotate(360deg)}}
+@media(max-width:600px){.dk small{font-size:10px}.dk{gap:1px;padding:5px}}
+@media(max-width:400px){.dk small{font-size:9.5px}.dk .mr{width:20px;height:20px;border-width:4px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+<nav class="dock" id="dock" aria-label="ניווט מהיר"><div class="dk">
+  <a href="#day1" data-sec="day1"><span class="mr"></span><small>רביעי</small></a>
+  <a href="#day2" data-sec="day2"><span class="mr"></span><small>חמישי</small></a>
+  <a href="#day3" data-sec="day3"><span class="mr"></span><small>שישי</small></a>
+  <a href="#day4" data-sec="day4"><span class="mr"></span><small>שבת</small></a>
+  <a href="#day5" data-sec="day5"><span class="mr"></span><small>ראשון</small></a>
+  <a href="#day6" data-sec="day6"><span class="mr"></span><small>שני</small></a>
+  <a href="#shows" data-sec="shows"><span class="mr"></span><small>הופעות</small></a>
+  <a href="#shop" data-sec="shop"><span class="mr"></span><small>שופינג</small></a>
+  <a href="#food" data-sec="food"><span class="mr"></span><small>אוכל</small></a>
+  <button class="x" id="dkclose" aria-label="הסתרת התפריט">▾</button>
+</div></nav>
+<div class="fabs" id="fabs"><button class="fab" id="fabsnow" aria-pressed="true" aria-label="שלג: הפעלה או כיבוי">❄</button><button class="fab menu" id="fabmenu" aria-label="הצגת התפריט">☰</button><a class="fab" href="#top" id="fabup" aria-label="חזרה למעלה">↑</a></div>
+
+<dialog id="sheet"><div id="sheetc"></div></dialog>
+
+<script>
+{
+// key: [name, category, description, rating, reviews, reviewers say, hours on our dates, price, area, place_id, website, recommended by]
+const P={
+ hotel:['Radisson Blu Bond Street','מלון','המלון שלכן: מלון בוטיק על אוקספורד סטריט, מול תחנת Bond Street. בקומה העליונה יש חדר תה בחיפוי עץ.',0,0,'המלון ממוקם במרכז הכל: Selfridges ו-St Christopher’s Place במרחק דקות, וקו Elizabeth יוצא מהתחנה ממול ישר להית׳רו.','צ׳ק-אין 15:00 · צ׳ק-אאוט 11:00','',"350 Oxford St",'','https://www.radissonhotels.com/en-us/hotels/radisson-blu-london-bond-street','המלון שלכן'],
+ abba:['ABBA Voyage','הופעות','קונצרט שבו ABBA מופיעים כאווטארים דיגיטליים לצד להקה חיה, באולם שנבנה במיוחד עבורו. 100 דקות בלי הפסקה.',0,0,'אולם הקסגונלי ליד הפארק האולימפי. השער נפתח שעה ו-45 דקות לפני המופע, ויש בו אוכל ובר. ברחבת הריקודים זה מרגיש כמו קונצרט אמיתי.','שני, חמישי–שבת 19:45 · שבת גם 15:00 · ראשון 13:00 ו-18:00','מ-£52',"Stratford",'','https://abbavoyage.com/','ערב גדול'],
+ prada:['The Devil Wears Prada','הופעות','מחזמר האופנה של הווסט אנד, עם שירים של אלטון ג׳ון ו-Teri Hatcher בתפקיד מירנדה פריסטלי.',0,0,'ההפקה שנמכרה הכי מהר בתולדות תיאטרון Dominion. שעתיים וחצי עם הפסקה.','שני–שבת 19:30 · רביעי ושבת גם 14:30','מ-£28',"Dominion Theatre",'','https://officiallondontheatre.com/show/devil-wears-prada-111442287/','ערב גדול'],
+ amazonico:['Amazónico','מסעדות','מסעדה לטינו-אמריקאית ויפנית בכיכר ברקלי במייפייר, בעיצוב של יער גשם טרופי, עם מוזיקה חיה ואווירת מסיבה.',4.3,4267,'העיצוב והמוזיקה החיה הם החוויה. הסושי ומנות הווק מקבלים שבחים, וגם השירות שמפנה צלחות בלי להפריע. היו שחיכו כרבע שעה בבר למרות הזמנה.','רביעי 12:00–03:00','£££',"Mayfair",'ChIJYS50-HsFdkgRGEdK8iJCmAQ','https://www.amazonicorestaurant.com/','בקשה שלכן'],
+ sushisamba:['SUSHISAMBA London','מסעדות','פיוז׳ן יפני-ברזילאי-פרואני בקומה 38 של מגדל Heron, עם תצפית פנורמית על כל לונדון.',4.5,13879,'הנוף מהקומה ה-38 עוצר נשימה. ה-Black Cod מתואר כנמס בפה, בבר יש DJ והקוקטיילים יצירתיים. מי שציינו יום הולדת בהזמנה קיבלו שולחן ליד החלון.','כל יום 12:00–23:30','£££',"Liverpool Street",'ChIJi_vxlrIcdkgRIz_Ec6MJUBA','https://sushisamba.com/','בקשה שלכן'],
+ sushicg:['SUSHISAMBA Covent Garden','מסעדות','הסניף על גג שוק קובנט גארדן. גיבוי טוב אם רוצים להישאר במערב העיר.',4.6,6733,'אוכל מאוזן ויפה, קוקטיילים עם סאקה ומטבח פתוח. בתפריט הטעימות היקר היו מי שציפו לשירות מוקפד יותר.','שבת 12:00–23:00','£££',"Covent Garden",'ChIJW7PbgAYFdkgRKzZcm_oVjnM','https://sushisamba.com/','גוגל'],
+ balthazar:['Balthazar','מסעדות','בראסרי פריזאית קלאסית בקובנט גארדן, אחות של המוסד הניו יורקי. יש תפריט מיוחד לפני הצגה.',4.3,5215,'מרק הבצל הצרפתי והקוקטיילים מקבלים מחמאות, ותפריט שתי המנות לפני הצגה משתלם. יש מי שמתארים מקום רועש וצפוף, ואת הסטייק כבינוני.','שבת 10:00–22:45','££',"Covent Garden",'ChIJ9RQEoMsEdkgR7j7ThuwfQ7A','https://balthazarlondon.com/','בקשה שלכן'],
+ sketch:['sketch · Afternoon Tea','תה ומאפים','תה של אחר הצהריים בגלריה הוורודה המפורסמת של sketch, עם שלישיית כלי מיתר חיה.',4.8,146,'כל פרט מושקע, ונגני המיתרים יוצרים אווירה. מבקרים ממליצים על קוקטייל ה-Earl Grey 75, ושירותי הביצה הם אטרקציה בפני עצמה.','ראשון 11:30–16:30','££££',"Mayfair",'ChIJN6SbmZ8FdkgRN7PHVTyaxi0','https://sketch.london/','גוגל'],
+ wolseley:['The Wolseley','תה ומאפים','בית קפה-מסעדה בסגנון וינאי בבניין בנק היסטורי בפיקדילי, מוסד לונדוני לארוחות בוקר.',4.4,8261,'העיצוב ההיסטורי, האגז בנדיקט והפנקייקים. השירות מהיר אבל עמוס, וכדאי להזמין.','חמישי 07:00–23:00','£££',"Piccadilly",'ChIJr_4cVy8FdkgRIrNbO93eUFM','https://www.thewolseley.com/','גוגל'],
+ dishoom:['Dishoom Carnaby','מסעדות','בית קפה בסגנון בומביי בשלוש קומות בקינגלי סטריט, אחת המסעדות האהובות בעיר.',4.7,23025,'הצ׳יקן רובי, צלעות הטלה וצ׳יפס הבמיה מוזכרים שוב ושוב. העיצוב יפהפה והשירות חם.','חמישי 08:00–23:00','££',"Carnaby",'ChIJX991btUEdkgRnyuUWceX00Y','https://www.dishoom.com/','גוגל'],
+ circolo:['Circolo Popolare','מסעדות','טרטוריה סיציליאנית ענקית של Big Mamma, עם 20,000 בקבוקים על הקירות ואווירה רועשת ושמחה. 10 דקות הליכה מהמלון.',4.8,43992,'מרגישים באיטליה: פסטת הטראפל מתוך גלגל פרמזן, הקרבונרה והקינוחים הענקיים. מי שחוגגים משהו מקבלים כרטיס ברכה בשולחן.','ראשון 11:00–22:00','££',"Fitzrovia",'ChIJK4j9CagbdkgRluwkqYLufoE','https://www.bigmammagroup.com/en/trattorias/circolo-popolare','גוגל'],
+ fallow:['Fallow','מסעדות','מסעדה בריטית מודרנית בהיימרקט, שמוכרת מהרשתות החברתיות.',4.7,13988,'פרפה הפטריות, נאצ׳וס הסרטנים ו-Corn ribs. הלחם טרי ופריך, ויש מי שקוראים לטארט הצ׳לסי הקינוח הכי טוב בלונדון.','צהריים וערב','£££',"St James's",'ChIJSWN4ldUEdkgRGqo3OSnf1CY','https://www.fallowrestaurant.com/','גוגל'],
+ sexyfish:['Sexy Fish','מסעדות','מסעדת דגים אסייתית נוצצת בכיכר ברקלי. מקום לראות ולהיראות.',4.2,6869,'העיצוב והשירות מרשימים מאוד. על האוכל הדעות חלוקות: יש שאומרים שמשלמים בעיקר על המקום.','כל יום עד 01:00','££££',"Mayfair",'ChIJYVq92CsFdkgRVOTD3hS1L2Y','https://sexyfish.com/','גוגל'],
+ milkbeach:['Milk Beach Soho','מסעדות','מטבח אוסטרלי במנות קטנות לשיתוף בסוהו, בעיצוב חופי.',4.7,1786,'טוסט השרימפס, הטונה והשניצל עוף. מקום טוב לערב חברות. יש מי שציינו שהמחירים קצת גבוהים.','חמישי–שבת עד 00:00','££',"Soho",'ChIJR96P1aQFdkgRVCU0FCf6358','https://milkbeach.co.uk/','גוגל'],
+ brothermarcus:['Brother Marcus','מסעדות','מסעדה יוונית קלילה בקובנט גארדן, עם תפריט במחיר טוב לפני הצגה.',4.9,6659,'תפריט לפני הצגה מגוון, עם שיפוד חצילים ופלטת מטבלים. גם יוונים כותבים שזה אוכל יווני אמיתי.','כל יום 08:00–22:00','££',"Covent Garden",'ChIJp9exgRcFdkgRpjsnrbLsyto','','גוגל'],
+ palomar:['The Palomar','הישראלים','מסעדה ישראלית-ירושלמית בסוהו, שישראלים הקימו והפכה למוסד לונדוני.',4.6,2928,'מלפפונים בטחינה ירוקה, קבב וחומוס עם תמנון, ולקינוח סנדוויץ׳ גלידה עם בקלאווה. המקום עמוס, אז כדאי להזמין.','חמישי–שבת עד 22:30','£££',"Soho",'ChIJ37AHt9MEdkgRDVY9ZuyydVA','https://thepalomar.co.uk/','ישראלים בלונדון'],
+ honeyco:['Honey & Co','הישראלים','המסעדה של השפים הישראלים שרית פקר ואיתמר סרולוביץ׳: מטבח מזרח-תיכוני ביתי ומושקע.',4.5,1836,'חומוס, לבנה ופיתות טריות. עוגת הגבינה עם פירורי קדאיף שווה את הביקור. ביום ראשון נסגרים מוקדם.','שבת 09:00–22:30','££',"Bloomsbury",'ChIJq0DYJigbdkgRzbM2gAvqJPs','https://honeyandco.co.uk/','שרית ואיתמר'],
+ ottolenghi:['Ottolenghi Spitalfields','הישראלים','המסעדה של יותם אוטולנגי בספיטלפילדס: סלטים צבעוניים, עוגות ודלפק מאפים מפורסם.',4.5,3644,'שילובי טעמים מפתיעים ומנות לשיתוף. בארוחת הבוקר קרואסון שקדים וטוסט מחמצת במחיר הוגן.','שני–שישי 08:00–22:00','££',"Spitalfields",'ChIJ6QCtmrMcdkgRFV9oY5ypA6U','https://ottolenghi.co.uk/','ישראלים בלונדון'],
+ beigel:['Beigel Bake','הישראלים','מאפיית הבייגל המיתולוגית בבריק ליין, פתוחה 24 שעות. הבייגל עם בשר מלוח הוא המנה.',4.4,14851,'בשר מלוח רך עם חרדל ומלפפון חמוץ. התור זז מהר, אוכלים בעמידה, והמחיר זול.','24 שעות','£',"Brick Lane",'ChIJjUgahq0ddkgRDLV2zZrg4ck','','שרית ואיתמר'],
+ fabrique:['Fabrique','הישראלים','מאפייה שבדית עם לחמניות הל וקינמון, שהשפים הישראלים ממליצים עליה.',4.1,412,'לחמניות ההל והקינמון. המאפים מצוינים, השירות לפעמים פחות.','סופ״ש 09:00–17:00','£',"Fitzrovia",'ChIJy9317CsbdkgRzdsWTdHuehc','https://fabrique.co.uk/','שרית ואיתמר'],
+ connaught:['The Connaught Bar','ברים','בר המלון המפורסם, ברשימת הברים הטובים בעולם. את המרטיני מכינים ליד השולחן. 8 דקות הליכה מהמלון.',4.6,1350,'המרטיני של קונוט מקבל את רוב המחמאות: מריחים כמה סוגי ביטרס ובוחרים. שולחן אפשר להזמין רק לאורחי המלון, אז בסוף השבוע כדאי להגיע לפני 16:00.','שני–שבת 16:00–01:00','££££',"Mayfair",'ChIJ0aqjLCwFdkgRsvmYeG290jE','https://www.the-connaught.co.uk/','World’s 50 Best'],
+ redroom:['Red Room at The Connaught','ברים','חדר אדום אינטימי במלון קונוט. מבקרות מתארות אותו כמקום מושלם לערב בנות.',4.7,149,'העיצוב מהמם, והוא מתאים בדיוק לשיחה טובה בין חברות. המשקאות יקרים אבל שווים.','רביעי 16:00–01:00','££££',"Mayfair",'','https://www.the-connaught.co.uk/','גוגל'],
+ swift:['Swift Soho','ברים','בר קוקטיילים אהוב בסוהו. בקומה העליונה בר מואר, ובמרתף בר אינטימי וחשוך.',4.6,1868,'האייריש קופי הכי טוב בלונדון, לפי מבקרים רבים. כדאי לרדת למרתף ולשבת על הבר.','שבת 15:00–00:00','££',"Soho",'ChIJGa3wvNIEdkgRN1HW-os2NzY','https://www.barswift.com/','גוגל'],
+ violet:['The Little Violet Door','ברים','בר קוקטיילים צבעוני מאחורי הדלת הסגולה הקטנה בקינגלי סטריט, ליד קרנבי.',4.8,2630,'עיצוב מלא אופי ושירות יוצא דופן. מתאים לסיום ערב.','שבת 12:00–01:00','££',"Carnaby",'','','גוגל'],
+ soma:['SOMA Soho','ברים','בר קוקטיילים מוסתר בסוהו, בהשראה הודית.',4.7,2027,'קוקטיילים ייחודיים. צריך לדעת איך להיכנס, גם עם הזמנה.','שבת 17:00–03:00','££',"Soho",'','','גוגל'],
+ skypod:['Sky Garden · Sky Pod Bar','ברים','גן על גג מגדל "מכשיר הקשר" בסיטי, עם בר ונוף 360 מעלות. הכניסה לגן חינם, בהזמנה באתר.',4.6,79809,'נוף מדהים על כל לונדון, ובמיוחד ביום בהיר. המקום עמוס, אז חייבים הזמנה.','עד 00:00 · שבת עד 01:00','££',"City",'','https://skygarden.london/','גוגל'],
+ selfridges:['Selfridges','שופינג','בית הכלבו הכי מגניב בלונדון, חמש דקות הליכה מהמלון, עם אולם יופי ענק.',4.5,48104,'ענק ומגוון, עם חלונות הראווה המפורסמים. בסיילים יש הנחות גדולות.','שני–שבת 10:00–22:00 · ראשון 11:30–18:00','££–££££',"Oxford St",'','https://www.selfridges.com/','גוגל'],
+ liberty:['Liberty London','שופינג','בית כלבו בסגנון טיודור עם קורות עץ, הבדים המפורסמים, מחלקת יופי ומחלקת בית.',4.5,26002,'החנות הכי יפה בעיר, ואפשר לבלות בה שעות. יש בה מבחר יופי ובדים שאין במקום אחר.','10:00–21:00 · ראשון 11:30–18:00','£££',"Regent St",'','https://www.libertylondon.com/','גוגל'],
+ harrods:['Harrods','שופינג','בית הכלבו המפורסם בעולם, בנייטסברידג׳, עם אולם אוכל מפואר בקומת הקרקע.',4.4,130722,'עמוס, אבל זו חוויה. את אולם האוכל (Food Hall) שווה לראות גם בלי לקנות.','10:00–21:00 · ראשון 11:30–18:00','££££',"Knightsbridge",'','https://www.harrods.com/','גוגל'],
+ bondst:['New Bond Street','שופינג','רחוב היוקרה של לונדון, 10 דקות הליכה מהמלון: Dior, Chanel, Louis Vuitton, Gucci, Fendi ועוד.',4.5,580,'הציון הוא של חנות Dior. מבקרים מספרים על יחס אישי, ועל תה ושמפניה בזמן הבחירה.','10:00–19:00 · ראשון 12:00–18:00','££££',"Mayfair",'ChIJz6r9iSoFdkgRttzNwpSZ3aQ','','גוגל'],
+ carnaby:['Carnaby Street','שופינג','מדרחוב צבעוני עם מותגי סטריט, בוטיקים עצמאיים וחצר אוכל ב-Kingly Court.',4.6,3180,'רחוב מקסים ומלא חנויות, וממנו ממשיכים לסוהו.','בערך 10:00–20:00','££',"Soho",'','https://www.carnaby.co.uk/','גוגל'],
+ coventgarden:['Covent Garden','שופינג','כיכר השוק המקורה, עם חנויות, דוכנים ואמני רחוב.',4.6,127638,'אווירה קסומה בחורף, אמני רחוב ושלל חנויות.','10:00–20:00 · ראשון 11:00–18:00','££',"Covent Garden",'','','גוגל'],
+ sevendials:['Seven Dials & Neal’s Yard','שופינג','צומת שבעת הרחובות עם בוטיקים ומתחם אוכל, וחצר Neal’s Yard הצבעונית שכולם מצלמים.',4.5,23301,'רגוע יותר מקובנט גארדן ומלא בוטיקים קטנים. Neal’s Yard מושלם לתמונות.','12:00–23:00','££',"Covent Garden",'ChIJLVbVPM0EdkgRGUvoNqAiQ30','','גוגל'],
+ coaldrops:['Coal Drops Yard','שופינג','מחסני פחם ויקטוריאניים בקינגס קרוס, ליד התעלה, שהפכו למתחם בוטיקים מעוצב.',4.6,10432,'אווירה רגועה, חנויות מעניינות, ואדריכלות מרשימה עם הגגות שנראים כאילו הם מתנשקים.','10:00–22:00','££',"King's Cross",'','https://www.coaldropsyard.com/','גוגל'],
+ bicester:['Bicester Village','שופינג','אאוטלט המעצבים הגדול ליד אוקספורד, עם הנחות על מותגי יוקרה כל השנה.',4.2,32420,'אאוטלט מעוצב ומטופח, עם מותגים במחירים טובים. עמוס בסוף השבוע.','רביעי 09:00–21:00 · ראשון 10:00–19:00','££–£££',"Oxfordshire",'','https://www.bicestervillage.com/','גוגל'],
+ camden:['Camden Lock Market','שווקים','השוק האלטרנטיבי של לונדון על תעלת ריג׳נט: וינטג׳, תכשיטים ואוכל רחוב מכל העולם. צמוד אליו שוק Stables.',4.6,5763,'מלא אנרגיה ואוכל מכל העולם, וינטג׳, תכשיטים ומזכרות. ההליכה ליד התעלה כיפית גם בלי לקנות.','כל יום 10:00–19:00','£',"Camden",'ChIJE3CeAlwbdkgR7cSizDf8Mh8','https://www.camdenmarket.com/','בקשה שלכן'],
+ borough:['Borough Market','שווקים','שוק האוכל הוותיק והטוב בלונדון, מתחת לגשרי הרכבת ליד London Bridge.',4.6,134011,'הכריך של Black Pig, פאייה, צדפות ו-Humble Crumble. מגיעים רעבות ומוקדם, כי אחרי 12:00 צפוף מאוד.','ראשון 10:00–16:00','£–££',"London Bridge",'','https://boroughmarket.org.uk/','בקשה שלכן'],
+ portobello:['Portobello Road Market','שווקים','שוק העתיקות והווינטג׳ של נוטינג היל, בין הבתים הצבעוניים. בשבת הוא במלוא תפארתו.',4.5,29689,'קילומטרים של דוכנים: עתיקות, תכשיטים, וינטג׳ ואוכל. בדוכני התכשיטים כדאי להיזהר מעקיצות.','שבת מ-08:00','£–££',"Notting Hill",'','','גוגל'],
+ somerset:['Somerset House','חורף','ארמון על הטמז עם חצר מרהיבה. החורף הזה מוצגת בו תערוכה על אמנות ותרבות העם הסאמי, ומשלמים כמה שרוצים.',4.6,0,'התערוכה Through Our Eyes: Sámi Art and Culture מוצגת עד 7.2.2027. אפשר לשלב עם הליכה לאורך הנהר.','בערך 10:00–18:00','תשלום כרצונכן',"Strand",'','https://www.somersethouse.org.uk/','Somerset House']
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=k=>`<img src="imgs/${k}.jpg" alt="${esc(P[k][0])}" loading="lazy">`;
+const pin=k=>{const p=P[k];return p[3]&&p[4]?`<span class="stars">${'★'.repeat(Math.round(p[3]))}${'☆'.repeat(5-Math.round(p[3]))}</span><b>${p[3]}</b><span>${p[4].toLocaleString('he-IL')} ביקורות בגוגל</span>`:''};
+const gm=k=>{const p=P[k];const q={hotel:'Radisson Blu Hotel London Bond Street',abba:'ABBA Arena Pudding Mill Lane London',prada:'Dominion Theatre London'}[k]||p[0]+' London';return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+(p[9]?'&query_place_id='+p[9]:'')};
+const lk=(u,t,c)=>`<a class="lk ${c}" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const plinks=k=>`<div class="links">${P[k][10]?lk(P[k][10],'אתר','site'):''}${lk(gm(k),'מפה','map')}</div>`;
+
+// day items: [time, key, title, text, tag?, extra text for transit]
+const days=[
+ {id:'day1',d:'WED 13',en:'Wednesday 13 January',t:'נחיתה, סלפרידג׳ס ואמזוניקו',sub:'צ׳ק-אין מ-15:00 · ארוחת פתיחה במייפייר',line:['Central line','#dc241f'],zones:['Oxford Street','Mayfair'],hi:'יעל, מורן: היום מתחילים בעדינות. מורידות מזוודות, קונות משהו ראשון בסלפרידג׳ס, ויוצאות לארוחה עם מוזיקה חיה.',it:[
+  ['15:00','hotel','צ׳ק-אין ב-Radisson Blu','המלון נמצא על אוקספורד סטריט, מול תחנת Bond Street. שעת הנחיתה תתעדכן כשיגיעו פרטי הטיסה.'],
+  ['16:00','selfridges','סיבוב ראשון ב-Selfridges','חמש דקות הליכה מהמלון. סיילים, ואולם יופי ענק בקומת הקרקע. פתוח עד 22:00.','שופינג'],
+  ['20:30','amazonico','ארוחת פתיחה ב-Amazónico','15 דקות הליכה דרך מייפייר לכיכר ברקלי. מנות לשיתוף, סושי ומוזיקה חיה. להזמין מראש.','ערב'],
+  ['23:00','redroom','קוקטייל ב-Red Room','במלון קונוט, 5 דקות הליכה מהמסעדה. מבקרות מתארות אותו כמושלם לערב בנות.','לילה']]},
+ {id:'day2',d:'THU 14',en:'Thursday 14 January',t:'בונד סטריט, ליברטי ו-ABBA',sub:'ערב גדול ראשון · המופע ב-19:45',line:['Elizabeth line','#9364cc'],zones:['Bond Street','Carnaby','Stratford'],hi:'בוקר של יוקרה ואחר צהריים בקרנבי. בערב: Dancing Queen, ולא נאשים אתכן אם תצאו בשירה.',it:[
+  ['09:00','wolseley','ארוחת בוקר ב-The Wolseley','מוסד לונדוני בבניין בנק היסטורי. אגז בנדיקט או פנקייקים. להזמין מראש.'],
+  ['10:30','bondst','New Bond Street','Dior, Chanel, Louis Vuitton, Gucci ו-Fendi. החנויות נפתחות ב-10:00.','שופינג'],
+  ['12:15','liberty','Liberty London','בית הכלבו הכי יפה בעיר, עם מחלקת היופי והבדים המפורסמים.','שופינג'],
+  ['13:30','dishoom','צהריים ב-Dishoom Carnaby','בית קפה בסגנון בומביי בשלוש קומות. צ׳יקן רובי, צלעות טלה וצ׳אי.'],
+  ['14:45','carnaby','קרנבי וסוהו','מותגים, בוטיקים וקפה. אחר כך חוזרות למלון להתארגן.','שופינג'],
+  ['19:45','abba','ABBA Voyage','יוצאות ב-17:45: קו Elizabeth מ-Bond Street עד Stratford, ומשם תחנה אחת ב-DLR עד Pudding Mill Lane. באולם יש אוכל ובר.','ערב גדול']]},
+ {id:'day3',d:'FRI 15',en:'Friday 15 January',t:'קמדן, קינגס קרוס וסושיסמבה',sub:'מהצד האלטרנטיבי של לונדון לקומה ה-38',line:['Northern line','#0b1a36'],zones:['Camden','King’s Cross','The City'],hi:'בבוקר וינטג׳ ודוכני אוכל ליד התעלה, בערב סושי בגובה 38 קומות. לונדון בשני הקצוות שלה.',it:[
+  ['10:00','camden','Camden Lock Market','מונית של כ-15 דקות. וינטג׳, תכשיטים ושוק Stables הצמוד, ואת הצהריים אוכלים בדוכנים.','שווקים'],
+  ['14:00','coaldrops','Coal Drops Yard','כ-25 דקות הליכה לאורך תעלת ריג׳נט, או מונית קצרה. בוטיקים מעוצבים במחסנים ויקטוריאניים.','שופינג'],
+  ['16:00','hotel','מנוחה במלון','מתארגנות לערב.'],
+  ['19:30','sushisamba','SUSHISAMBA בקומה 38','10 דקות בקו Elizabeth מ-Bond Street ל-Liverpool Street. כדאי לבקש בהזמנה שולחן ליד החלון.','ערב'],
+  ['22:00','skypod','Sky Pod Bar','דרינק לילה עם נוף על כל העיר, 10 דקות הליכה מהמסעדה. חייבים להזמין מראש.','לילה']]},
+ {id:'day4',d:'SAT 16',en:'Saturday 16 January',t:'פורטובלו, הרודס והשטן לובשת פראדה',sub:'יום השוק הגדול בנוטינג היל · ערב גדול שני',line:['Piccadilly line','#0019a8'],zones:['Notting Hill','Knightsbridge','West End'],hi:'בבוקר בתים צבעוניים ועתיקות, בצהריים הרודס, ובערב: That’s all.',it:[
+  ['09:30','portobello','Portobello Road Market','בשבת השוק במלוא תפארתו: עתיקות, תכשיטים, וינטג׳ והבתים הצבעוניים של נוטינג היל. מונית של כ-15 דקות.','שווקים'],
+  ['12:30','harrods','Harrods','מונית של כ-15 דקות לנייטסברידג׳. אופנה, יופי, וצהריים באולם האוכל.','שופינג'],
+  ['15:30','hotel','מנוחה והתארגנות','מתגנדרות לערב.'],
+  ['17:15','balthazar','Balthazar לפני ההצגה','תפריט לפני הצגה בבראסרי הפריזאית. מרק בצל צרפתי וקוקטייל.','ערב'],
+  ['19:30','prada','השטן לובשת פראדה','Dominion Theatre, 10 דקות במונית מבלתזאר. שעתיים וחצי עם הפסקה.','ערב גדול'],
+  ['22:30','violet','The Little Violet Door','קוקטייל לסיום בקינגלי סטריט, ליד קרנבי. פתוח עד 01:00.','לילה']]},
+ {id:'day5',d:'SUN 17',en:'Sunday 17 January',t:'בורו מרקט, תה של אחר הצהריים וארוחת סיום',sub:'ביום ראשון החנויות פתוחות 11:30–18:00',line:['Jubilee line','#868f98'],zones:['London Bridge','South Bank','Fitzrovia'],hi:'היום של הטעמים: שוק בבוקר, תה עם כלי מיתר אחר הצהריים, ופסטה מתוך גלגל פרמזן לסיום.',it:[
+  ['10:00','borough','Borough Market','שוק האוכל הכי טוב בלונדון. מגיעות רעבות ומוקדם, לפני העומס של 12:00.','שווקים'],
+  ['12:00','somerset','הליכה על הטמז ל-Somerset House','25 דקות לאורך הסאות׳בנק ומעל גשר ווטרלו, עד חצר הארמון והתערוכה החורפית על התרבות הסאמית.','חורף'],
+  ['14:30','sketch','Afternoon Tea ב-sketch','בגלריה הוורודה, עם נגני מיתרים. להזמין מראש.','תה'],
+  ['16:30','liberty','סיבוב קניות אחרון','Regent Street ו-Liberty, ובדרך חזרה Oxford Street. ביום ראשון החנויות נסגרות ב-18:00.','שופינג'],
+  ['19:30','circolo','ארוחת סיום ב-Circolo Popolare','10 דקות הליכה מהמלון. ההזמנות נפתחות חודש מראש, ב-09:00 בבוקר.','ערב']]},
+ {id:'day6',d:'MON 18',en:'Monday 18 January',t:'בוקר אחרון',sub:'צ׳ק-אאוט 11:00 · שעת הטיסה תתעדכן',line:['Victoria line','#00a0e2'],zones:['Oxford Street','Heathrow'],hi:'עוד קפה אחד, עוד שקית אחת, ולונדון כבר מחכה לפעם הבאה.',it:[
+  ['10:00','selfridges','קנייה אחרונה ב-Selfridges','נפתח ב-10:00, דקות מהמלון.','שופינג'],
+  ['11:00','hotel','צ׳ק-אאוט ונסיעה להית׳רו','אם הטיסה מאוחרת, אפשר להשאיר את המזוודות בקבלה. קו Elizabeth יוצא מ-Bond Street ישר לשדה, בלי החלפות. כדאי לצאת לפחות שלוש שעות לפני הטיסה.']]}
+];
+
+let done={};try{done=JSON.parse(localStorage.getItem('ldn1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ldn1',JSON.stringify(done))}catch(e){}};
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+const card=(d,x,i)=>{const id=d.id+'-'+i,k=x[1],p=P[k];
+ const info=p[3]?`<div class="rate">${pin(k)}</div>`:'';
+ const say=p[5]?`<div class="say"><strong>${p[3]?'בביקורות: ':'טוב לדעת: '}</strong>${p[5]}</div>`:'';
+ return `<article class="stop glass" id="s-${id}"><div class="pic">${img(k)}<span class="time">${x[0]}</span>${x[4]?`<span class="tag${/שופינג|שווקים/.test(x[4])?' blue':''}">${x[4]}</span>`:''}</div><div class="cap"><h3>${x[2]}</h3>${info}<p>${x[3]}</p>${say}<div class="meta">${p[6]?`<span>${p[6]}</span>`:''}${p[7]?`<span>${p[7]}</span>`:''}</div><div class="acts"><button class="heart" data-k="${id}" aria-pressed="${!!done[id]}" aria-label="סמנו שעשינו">${heart}</button>${plinks(k)}</div></div></article>`};
+
+document.getElementById('days').innerHTML=days.map(d=>{
+ const stops=[...new Set(d.it.map(x=>x[1]))].filter(k=>k!=='hotel').map(k=>encodeURIComponent(({abba:'ABBA Arena London',prada:'Dominion Theatre London'})[k]||P[k][0]+' London'));
+ const route='https://www.google.com/maps/dir/'+['Radisson+Blu+Hotel+London+Bond+Street',...stops].join('/');
+ return `<section class="band day" id="${d.id}" style="--lc:${d.line[1]}"><div class="wrap">
+  <div class="board glass"><div class="big-roundel"><span>${d.d}</span></div><div><div class="dn">${d.en}</div><h2>${d.t}</h2><p class="sub">${d.sub}</p>
+   <div class="platform">${d.zones.map(z=>`<span><i></i>${z}</span>`).join('')}</div><div class="greet">${d.hi}</div></div></div>
+  <div class="drow">
+   <div class="tube glass"><div class="lname"><i></i>${d.line[0]} · המסלול של היום</div>
+    <ol>${d.it.map((x,i)=>`<li><button data-go="s-${d.id}-${i}"><span class="st"><b></b></span><span class="tm">${x[0]}</span><span class="nm">${P[x[1]][0]}</span></button></li>`).join('')}</ol>
+    <a class="routebtn" href="${route}" target="_blank" rel="noopener">כל המסלול בגוגל מפות</a></div>
+   <div class="stops">${d.it.map((x,i)=>card(d,x,i)).join('')}</div>
+  </div></div></section>`}).join('');
+
+// shows
+const SH=[['abba','חמישי 14.1 · 19:45',[['מופעים',P.abba[6]],['מגיעים','שעה לפני. קו Elizabeth מ-Bond Street עד Stratford, ומשם תחנה אחת ב-DLR עד Pudding Mill Lane'],['מחיר','החל מ-52 ליש״ט']]],['prada','שבת 16.1 · 19:30',[['מופעים',P.prada[6]],['איפה','Dominion Theatre ב-Tottenham Court Road, 10 דקות במונית מהמלון'],['מחיר','החל מ-28–30 ליש״ט']]]];
+document.getElementById('marquee').innerHTML=SH.map(([k,w,dl])=>`<article class="show"><div class="pic">${img(k)}</div><div class="bd"><span class="when">${w}</span><h3>${k==='prada'?'השטן לובשת פראדה':P[k][0]}</h3><p>${P[k][2]}</p><dl>${dl.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${plinks(k)}</div></article>`).join('');
+
+// shopping guide
+const G=[
+ {hero:1,k:'יום אאוטלט · כשעה ברכבת',key:'bicester',h:'Bicester Village',p:'האאוטלט של מותגי היוקרה ליד אוקספורד, עם הנחות כל השנה. הרכבת יוצאת מתחנת Marylebone, כ-15 דקות הליכה מהמלון. אם מתחשק יום שלם של מותגים במחירי אאוטלט, הוא יכול להחליף את קמדן ביום שישי.',b:['Gucci','Prada','Burberry','Dior','Balenciaga','Ralph Lauren'],dl:[['שעות','רביעי 9:00–21:00 · ראשון 10:00–19:00'],['הגעה','רכבת מ-London Marylebone לתחנת Bicester Village'],['כמה זמן','יום שלם']]},
+ {k:'5 דקות מהמלון',key:'selfridges',h:'Oxford Street ו-Selfridges',p:'המלון נמצא על הרחוב עצמו. ב-Selfridges יש אופנה ומחלקת יופי ענקית, וב-John Lewis ובכל הרשתות יש סייל בינואר.',b:['Selfridges','John Lewis','Zara','& Other Stories']},
+ {k:'10 דקות הליכה',key:'bondst',h:'New Bond Street',p:'רחוב היוקרה של לונדון. מבקרים מספרים על שירות אישי עם תה ושמפניה בזמן הבחירה.',b:['Dior','Chanel','Louis Vuitton','Gucci','Fendi']},
+ {k:'Regent Street',key:'liberty',h:'Liberty ו-Carnaby',p:'בית הכלבו בסגנון טיודור עם הבדים המפורסמים, ומעבר לפינה קרנבי עם מותגי סטריט ובוטיקים עצמאיים.',b:['Liberty','Carnaby','Kingly Court']},
+ {k:'נייטסברידג׳',key:'harrods',h:'Harrods',p:'בית הכלבו המפורסם בעולם. לאולם האוכל מגיעים גם מי שלא קונים.',b:['Harrods','Food Hall']},
+ {k:'בוטיקים וצילומים',key:'sevendials',h:'Covent Garden ו-Seven Dials',p:'כיכר השוק המקורה, בוטיקים קטנים סביב שבעת הרחובות, וחצר Neal’s Yard הצבעונית.',b:['Covent Garden','Seven Dials','Neal’s Yard']},
+ {k:'קינגס קרוס',key:'coaldrops',h:'Coal Drops Yard',p:'מתחם בוטיקים מעוצב במחסנים ויקטוריאניים ליד התעלה. רגוע ושונה מהמרכז.',b:['Coal Drops Yard','Granary Square']}
+];
+document.getElementById('guide').innerHTML=G.map(g=>`<article class="gx glass${g.hero?' hero2':''}"><div class="pic">${img(g.key)}</div><div class="bd"><span class="k">${g.k}</span><h3>${g.h}</h3><p>${g.p}</p><div class="brands">${g.b.map(b=>`<span>${b}</span>`).join('')}</div>${g.dl?`<dl>${g.dl.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>`:''}<div class="rate">${pin(g.key)}</div>${plinks(g.key)}</div></article>`).join('');
+
+// food & bars
+const EAT=[['amazonico','לטינו-יפני במייפייר','רביעי'],['wolseley','ארוחת בוקר בפיקדילי','חמישי'],['dishoom','בומביי בקרנבי','חמישי'],['sushisamba','קומה 38, נוף על העיר','שישי'],['balthazar','בראסרי פריזאית','שבת'],['sketch','תה של אחר הצהריים','ראשון'],['circolo','טרטוריה סיציליאנית','ראשון'],['fallow','בריטי מודרני','בונוס'],['milkbeach','אוסטרלי בסוהו','בונוס'],['brothermarcus','יווני לפני הצגה','בונוס'],['sexyfish','דגים בכיכר ברקלי','בונוס'],['sushicg','סושיסמבה בקובנט גארדן','בונוס']];
+const BAR=[['redroom','החדר האדום בקונוט','רביעי'],['skypod','בר עם נוף 360°','שישי'],['violet','קוקטיילים בקרנבי','שבת'],['connaught','מהטובים בעולם','בונוס'],['swift','אייריש קופי בסוהו','בונוס'],['soma','בר מוסתר בסוהו','בונוס']];
+const row=([k,s,w])=>`<li><button data-sheet="${k}"><span class="th">${img(k)}</span><span><b>${P[k][0]}</b><small>${s}${P[k][3]?' · ★ '+P[k][3]:''}</small></span><span class="when${w==='בונוס'?' x':''}">${w}</span></button></li>`;
+document.getElementById('eatlist').innerHTML=EAT.map(row).join('');
+document.getElementById('barlist').innerHTML=BAR.map(row).join('');
+
+// israeli picks
+document.getElementById('isr').innerHTML=['palomar','honeyco','ottolenghi','beigel','fabrique'].map(k=>`<button class="ic glass" data-sheet="${k}"><div class="pic">${img(k)}</div><div class="bd"><span class="who">המלצה: ${P[k][11]}</span><h3>${P[k][0]}</h3><div class="rate">${pin(k)}</div><p>${P[k][2]}</p></div></button>`).join('');
+
+// winter
+const W=[['coventgarden','כיכר השוק בחורף','האולם המקורה של קובנט גארדן, עם אמני רחוב, דוכנים ושוקו חם.'],['somerset','Somerset House','חצר הארמון על הנהר, ובחורף הזה תערוכה על אמנות ותרבות העם הסאמי מצפון סקנדינביה. משלמים כמה שרוצים, עד 7.2.'],['skypod','Sky Garden','גן טרופי על גג מגדל, עם נוף חורפי על כל העיר. הכניסה חינם, בהזמנה מראש.'],['sketch','תה של אחר הצהריים','הדרך הכי בריטית להתחמם: תה, סקונס ונגני מיתרים בגלריה הוורודה.'],['liberty','הסיילים של ינואר','Selfridges, Liberty ו-Harrods בהורדות של סוף העונה.']];
+document.getElementById('wgrid').innerHTML=W.map(([k,h,p])=>`<div class="wc"><div class="pic">${img(k)}</div><div class="bd"><h3>${h}</h3><p>${p}</p>${plinks(k)}</div></div>`).join('');
+
+// explore
+const cats=['הכל',...new Set(Object.values(P).map(p=>p[1]))];let cur='הכל';
+const chips=document.getElementById('chips'),ex=document.getElementById('ex');
+const draw=()=>{chips.innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join('');
+ ex.innerHTML=Object.keys(P).filter(k=>cur==='הכל'||P[k][1]===cur).map(k=>`<button class="tile" data-sheet="${k}">${img(k)}${P[k][3]?`<span class="rt">★ ${P[k][3]}</span>`:''}<span class="nm">${P[k][0]}<small>${P[k][8]}</small></span></button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){cur=b.dataset.c;draw()}});draw();
+document.getElementById('nplaces').textContent=Object.keys(P).length;
+
+const dlg=document.getElementById('sheet');
+const openSheet=k=>{const p=P[k];
+ document.getElementById('sheetc').innerHTML=`<div class="pic">${img(k)}</div><div class="in"><h3>${p[0]}</h3><div class="rate">${pin(k)}</div><p>${p[2]}</p>${p[5]?`<div class="say"><strong>${p[3]?'בביקורות: ':'טוב לדעת: '}</strong>${p[5]}</div>`:''}<div class="meta"><span>${p[1]}</span>${p[6]?`<span>${p[6]}</span>`:''}${p[7]?`<span>${p[7]}</span>`:''}</div><div class="acts">${plinks(k)}<button class="lk plain" id="sclose">סגירה</button></div></div>`;
+ try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='sclose')dlg.close()});
+
+const go=id=>{const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});const sec=el.closest('.day');if(sec){sec.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');sec.querySelectorAll(`[data-go="${id}"]`).forEach(x=>x.classList.add('on'))}};
+document.addEventListener('click',e=>{
+ const h=e.target.closest('.heart');if(h){const k=h.dataset.k;done[k]=!done[k];save();h.setAttribute('aria-pressed',!!done[k]);return}
+ const s=e.target.closest('[data-sheet]');if(s){openSheet(s.dataset.sheet);return}
+ const g=e.target.closest('[data-go]');if(g)go(g.dataset.go);
+});
+if('IntersectionObserver' in window){
+ const act=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const sec=en.target.closest('.day');
+  sec.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));en.target.classList.add('on');
+  sec.querySelectorAll(`[data-go="${en.target.id}"]`).forEach(x=>x.classList.add('on'))}),{rootMargin:'-42% 0px -52% 0px'});
+ document.querySelectorAll('.stop').forEach(s=>act.observe(s));
+}
+
+const pack=['מעיל חם ועמיד לגשם','צעיף, כפפות וכובע','מטריה מתקפלת','נעלי הליכה נוחות ועמידות למים','בגדי ערב לחמישי ולשבת','מתאם לשקע בריטי (Type G)','מטען נייד','אישור ETA שמור בטלפון','כרטיס אשראי בלי עמלת המרה','מזוודה חצי ריקה לסיילים'];
+let pk={};try{pk=JSON.parse(localStorage.getItem('ldnp')||'{}')}catch(e){}
+const pl=document.getElementById('packlist');
+pl.innerHTML=pack.map((p,i)=>`<li><label class="glass"><input type="checkbox" data-i="${i}" ${pk[i]?'checked':''}>${p}</label></li>`).join('');
+pl.addEventListener('change',e=>{pk[e.target.dataset.i]=e.target.checked;try{localStorage.setItem('ldnp',JSON.stringify(pk))}catch(err){}});
+document.getElementById('credits').textContent='התמונות מ-Wikimedia Commons, ברישיונות Creative Commons (CC BY / CC BY-SA / CC0), באדיבות: Bartholomeus Thoth, No Swan So Fine, Eluveitie, CrisNYCa, Ewan Munro, Gbear605, Ged Carroll, Bex Walton, Philafrenzy, DimiTalen, Donnchadh H, Chris Whippet, DiscoA340, Christine Johnstone, Joseph2302, TheFrog001, Ewan-M, Anthony O’Neil, Tom Morris, SisterLondon, APK, Colin, Arild Vågen, Ruth Sharville, mazzon888, JRennocks, Anthony Webb, ClemRutter, Des Blenkinsopp, Mr Ignavy, Jeremy Keith, Christine Matthews, N Chadwick ו-Wikimedia Commons (נחלת הכלל).';
+
+const n=Math.ceil((new Date('2027-01-13T08:00:00+02:00')-new Date())/864e5);
+document.getElementById('count').textContent=n>1?`עוד ${n} ימים ללונדון`:n===1?'מחר טסות!':'כבר בלונדון';
+
+// scroll-driven bus: drives left to right across the hero, plus a mini bus on the progress line
+{const bus=document.getElementById('bus'),scene=document.getElementById('scene'),w1=document.getElementById('w1'),w2=document.getElementById('w2'),bar=document.querySelector('#prog i'),mini=document.getElementById('minibus');
+ const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ let tick=false;
+ const upd=()=>{tick=false;const W=scene.clientWidth,bw=bus.getBoundingClientRect().width,H=scene.clientHeight;
+  const p=Math.min(1,Math.max(0,scrollY/(H*.95)));
+  const x=reduce?W*.04:W*.03+p*(W*.97+bw*.1);
+  bus.style.transform=`translateX(${x}px)`;
+  const rot=scrollY*.9;w1.style.transform=w2.style.transform=`rotate(${rot}deg)`;
+  const h=document.documentElement,m=h.scrollHeight-h.clientHeight,q=m>0?scrollY/m:0;
+  bar.style.width=(q*100)+'%';mini.style.left=(q*100)+'%'};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();}
+
+{const dock=document.getElementById('dock'),fabs=document.getElementById('fabs'),links=[...dock.querySelectorAll('[data-sec]')];
+ let col=false;try{col=localStorage.getItem('ldnDock')==='0'}catch(e){}
+ const place=()=>{fabs.style.setProperty('--fabb',dock.classList.contains('show')?(dock.offsetHeight+22)+'px':'14px')};
+ const tog=()=>{const past=scrollY>innerHeight*.6;dock.classList.toggle('show',past&&!col);fabs.classList.toggle('show',past);fabs.classList.toggle('collapsed',col);place()};
+ const setCol=v=>{col=v;try{localStorage.setItem('ldnDock',v?'0':'1')}catch(e){}tog()};
+ addEventListener('scroll',tog,{passive:true});addEventListener('resize',place);tog();
+ document.getElementById('dkclose').addEventListener('click',()=>setCol(true));
+ document.getElementById('fabmenu').addEventListener('click',()=>setCol(false));
+ document.getElementById('fabup').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+ if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.sec===en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  ['day1','day2','day3','day4','day5','day6','shows','shop','food'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)})}
+ dock.addEventListener('click',e=>{const a=e.target.closest('a[data-sec]');if(!a)return;e.preventDefault();document.getElementById(a.dataset.sec).scrollIntoView({behavior:'smooth',block:'start'})});}
+
+{const sn=document.getElementById('snow'),sb=document.getElementById('fabsnow');
+ const N=innerWidth<600?24:46,ch=['❄','❅','❆','•','•'];let h='';
+ for(let i=0;i<N;i++){const s=(Math.random()*14+8).toFixed(0),d=(Math.random()*10+9).toFixed(1);
+  h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;font-size:${s}px;opacity:${(Math.random()*.5+.4).toFixed(2)};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${d}s;animation-delay:-${(Math.random()*d).toFixed(1)}s">${ch[i%ch.length]}</i>`}
+ sn.innerHTML=h;let on=true;try{on=localStorage.getItem('ldnSnow')!=='0'}catch(e){}
+ const set=v=>{on=v;sn.classList.toggle('off',!v);sb.setAttribute('aria-pressed',v);try{localStorage.setItem('ldnSnow',v?'1':'0')}catch(e){}};
+ set(on);sb.addEventListener('click',()=>set(!on));}
+}
+</script>
+</body>
+</html>

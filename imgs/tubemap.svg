@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="14">
+<path stroke="#e32017" d="M-20 470H420L500 390H1120L1200 470H1620"/>
+<path stroke="#0019a8" d="M-20 250H260L380 370V600L470 690H900L1000 590V180L1080 100H1620"/>
+<path stroke="#868f98" d="M140 -20V300L300 460V760L420 880H760L860 780V560L1000 420H1300L1460 260V-20"/>
+<path stroke="#000000" d="M760 -20V250L840 330V820L900 880V1120"/>
+<path stroke="#00a0e2" d="M1240 -20V160L1120 280V700L1000 820H600L520 900V1120"/>
+<path stroke="#00782a" d="M-20 820H300L380 740H680L780 640H1120L1200 720H1620"/>
+<path stroke="#ffd300" d="M420 300H1100L1180 380V640L1100 720H500L420 640z"/>
+<path stroke="#9364cc" d="M-20 560H560L640 520H1280L1380 620H1620"/>
+<path stroke="#b36305" d="M60 1120V940L200 800V620L280 540H460L560 440V160L640 80V-20"/>
+<path stroke="#f3a9bb" d="M1620 900H1300L1220 980H820L740 1060H-20"/>
+</g>
+<g fill="#fff" stroke="#0b1a36" stroke-width="5">
+<circle cx="500" cy="390" r="14"/><circle cx="640" cy="520" r="14"/><circle cx="840" cy="390" r="14"/><circle cx="380" cy="470" r="14"/><circle cx="1000" cy="420" r="14"/><circle cx="1120" cy="500" r="14"/><circle cx="560" cy="440" r="14"/><circle cx="780" cy="640" r="14"/><circle cx="1180" cy="640" r="14"/><circle cx="420" cy="640" r="14"/><circle cx="840" cy="720" r="14"/><circle cx="1000" cy="590" r="14"/><circle cx="300" cy="460" r="14"/><circle cx="900" cy="880" r="14"/><circle cx="1220" cy="980" r="14"/><circle cx="260" cy="250" r="14"/><circle cx="1240" cy="160" r="14"/>
+</g>
+<g font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#0b1a36">
+<text x="520" y="372">BOND STREET</text><text x="660" y="505">OXFORD CIRCUS</text><text x="856" y="376">TOTTENHAM COURT RD</text><text x="1018" y="408">HOLBORN</text><text x="1136" y="486">LIVERPOOL STREET</text><text x="576" y="426">MARBLE ARCH</text><text x="796" y="628">PICCADILLY CIRCUS</text><text x="1196" y="628">LONDON BRIDGE</text><text x="436" y="628">GREEN PARK</text><text x="856" y="708">COVENT GARDEN</text><text x="1016" y="578">BANK</text><text x="140" y="446">NOTTING HILL GATE</text><text x="916" y="868">WATERLOO</text><text x="1236" y="968">STRATFORD</text><text x="120" y="236">PADDINGTON</text><text x="1256" y="148">KING'S CROSS</text><text x="790" y="236">CAMDEN TOWN</text>
+</g>
+</svg>
